@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+    --color-backgroundClr: #0B1020;
+    --color-backgroundClr-2: #11162A;
+    --color-foregroundClr: #E6E9F2;
+    --color-foregroundClr-2: #B4B9CC;
+    --color-muted: #7E8399;
+    --color-accent: #F5C97A;
+    --color-primaryBtn-bg: #3A6FF7;
+    --color-primaryBtn-hover: #5A86FF;
+    --color-secondaryBtn-bg: #F5C97A;
+    --color-secondaryBtn-hover: rgba(245, 201, 122, 0.1);
+    --color-textBtn: #FFFFFF;
+    --color-footer: #05070F;
+}
+
+html, body {
+    @apply bg-backgroundClr text-foregroundClr scroll-smooth -z-100;
+}
+
+@layer utilities {
+    section {
+        @apply pt-28;
+    }
+
+    .container {
+        @apply max-w-[1258px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply leading-[1.2];
+    }
+
+    p {
+        @apply leading-relaxed;
+    }
+
+    .title {
+        @apply text-2xl md:text-4xl font-semibold text-foregroundClr uppercase leading-tight;
+    }
+
+    .subtitle {
+        @apply text-foregroundClr-2;
+    }
+
+    .muted {
+        @apply text-muted uppercase;
+    }
+
+    .home {
+        @apply px-6 pt-10;
+    }
+
+    .navbar {
+        @apply fixed z-100 w-full flex justify-between items-center p-5 pt-15 transition-all duration-300 ease-in-out;
+
+        &.scrolled {
+            @apply top-0 bg-black pt-5;
+        }
+
+        &.not-scrolled {
+            @apply top-0 bg-transparent;
+        }
+
+        .logo {
+            @apply text-xl font-semibold transition-transform duration-300 hover:scale-105 md:text-2xl flex items-center justify-center gap-4;
+        }
+    }
+
+    .nav-link {
+        @apply transition-colors duration-300;
+    }
+
+    .telescope-img {
+        background-image: url("/assets/space-image.jpg");
+        background-size: cover;
+        background-position: center;
+        width: 500px;
+        height: 500px;
+        clip-path: polygon(0 39%, 23% 24%, 40% 0, 79% 0, 95% 7%, 100% 15%, 100% 85%, 95% 95%, 85% 100%, 15% 100%, 4% 95%, 0% 85%);
+    }
+
+    .underlined-animation {
+        @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full;
+    }
+
+    .button-animation {
+        @apply max-w-0 opacity-0 translate-x-0 translate-y-10 transition-all duration-300 ease-out;
+    }
+
+    .group:hover .button-animation {
+        @apply max-w-[50px] opacity-100 translate-0 transform transition-all duration-300 ease-in-out group-hover:translate-x-1;
+    }
+
+    .footer {
+        @apply bg-footer ;
+    }
+}
+
+@layer components {
+    .primary-btn {
+        @apply overflow-hidden bg-primaryBtn-bg hover:bg-primaryBtn-hover focus:bg-primaryBtn-hover transition-colors text-textBtn p-4 lg:py-[16px] lg:px-10 rounded-md cursor-pointer duration-200 hover:shadow-[0_0_20px_rgba(58,111,247,0.5)];
+    }
+
+    .secondary-btn {
+        @apply overflow-hidden bg-secondaryBtn-bg hover:bg-secondaryBtn-hover focus:bg-primaryBtn-hover transition-colors text-textBtn p-4 lg:py-[16px] lg:px-10 rounded-md border border-[#af8230] cursor-pointer duration-200 hover:shadow-[0_0_20px_rgba(245,201,122,0.4)];
+    }
+
+    .gradient-clr {
+        @apply bg-linear-to-r from-[#E6E9F2] to-[#F5C97A] bg-clip-text text-transparent;
+    }
+}
